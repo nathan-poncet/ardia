@@ -55,7 +55,7 @@ pub const DEFAULT_ARTWORK: &[u8] = include_bytes!(concat!(
     "/resources/AppIcon.appiconset/icon_128x128_2x.png"
 ));
 
-pub const VARIANTS: [Variant; 14] = [
+pub const VARIANTS: [Variant; 15] = [
     Variant {
         id: "default",
         name: "Default",
@@ -139,6 +139,12 @@ pub const VARIANTS: [Variant; 14] = [
         name: "Noir",
         flat: true,
         artwork: art!("noir-flat"),
+    },
+    Variant {
+        id: "original",
+        name: "Original",
+        flat: false,
+        artwork: art!("original"),
     },
 ];
 
