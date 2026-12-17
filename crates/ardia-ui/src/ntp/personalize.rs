@@ -12,7 +12,7 @@ use gpui::{
 
 use crate::look::Palette;
 use crate::msg::{Emit, Msg};
-use crate::primitives::controls::{IconButton, RadioLook, Segmented, radio, tooltip};
+use crate::primitives::controls::{IconButton, PushButton, RadioLook, Segmented, radio, tooltip};
 use crate::primitives::icons::{Icon, icon};
 use crate::primitives::theme_bridge::hsla;
 use crate::primitives::tokens::space;
@@ -218,10 +218,10 @@ fn layout_card(
     p: &Palette,
 ) -> AnyElement {
     let emit = emit.clone();
-    crate::primitives::controls::PushButton::card(id, title, selected, p)
+    PushButton::card(id, title, selected, p)
         .debug_selector(move || id.into())
         .flex_1()
-        .p(px(space::ML))
+        .p(px(space::ML + PushButton::card_padding_adjustment(selected)))
         .gap(px(space::ML))
         .flex()
         .flex_col()

@@ -4,6 +4,8 @@ use crate::scale::px;
 use ardia_theme::tokens::{DISABLED_OPACITY, TypeSize, icon_button, radius};
 use gpui::{App, ClickEvent, Div, Stateful, Window, div, prelude::*};
 
+const CARD_BORDER: f32 = 1.0;
+const CARD_SELECTED_BORDER: f32 = 2.0;
 const CARD_SELECTED_TINT: f32 = 0x26 as f32 / 255.0;
 
 pub(crate) fn inline_action(
@@ -190,6 +192,14 @@ impl super::PushButton {
             .cursor_pointer()
     }
 
+    pub(crate) fn card_padding_adjustment(selected: bool) -> f32 {
+        if selected {
+            0.0
+        } else {
+            CARD_SELECTED_BORDER - CARD_BORDER
+        }
+    }
+
     pub(crate) fn card(
         id: impl Into<gpui::ElementId>,
         label: impl Into<gpui::SharedString>,
@@ -199,7 +209,11 @@ impl super::PushButton {
         let hover = p.row_hover;
         Self::choice(id, label, selected)
             .rounded(px(radius::card()))
-            .border(px(if selected { 2.0 } else { 1.0 }))
+            .border(px(if selected {
+                CARD_SELECTED_BORDER
+            } else {
+                CARD_BORDER
+            }))
             .border_color(if selected {
                 p.form_accent
             } else {

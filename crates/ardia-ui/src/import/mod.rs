@@ -936,7 +936,7 @@ fn browser_row(view: &ImportWindowView, browser: &ImportBrowser) -> gpui::AnyEle
     )
     .debug_selector(move || format!("import-source:{key}"))
     .h(px(BROWSER_ROW))
-    .px(px(space::L))
+    .px(px(space::L + PushButton::card_padding_adjustment(selected)))
     .flex()
     .items_center()
     .gap(px(space::L))
